@@ -13,8 +13,9 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Unzip Android project
-        run: unzip -o respiro_blockit_launcher_android.zip
-
+        run: |
+          unzip -o respiro_blockit_launcher_android.zip
+          python3 -c 'p="respiro-blockit-android/app/src/main/java/com/respiroblockit/launcher/ui/blockit/BlockitHubScreen.kt"; s=open(p).read(); open(p,"w").write(s.replace("m\nParachutes Available:", "m\\nParachutes Available:"))'
       - name: Set up JDK 17
         uses: actions/setup-java@v4
         with:
